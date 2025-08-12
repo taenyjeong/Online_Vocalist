@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>온라인 단어장 프로젝트</title>
+  <meta name="description" content="영단어; 한국어 뜻 형식으로 붙여넣으면 자동으로 온라인 단어장을 만들어주는 사이트" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='20' fill='%230b0d12'/%3E%3Cpath d='M26 32h76a6 6 0 0 1 6 6v52a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6V38a6 6 0 0 1 6-6zm8 16h60M34 80h60' stroke='%236ae3ff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="wrap header">
+    <h1 class="title">온라인 단어장 프로젝트</h1>
+  </header>
+
+  <main class="wrap" id="view-home" data-view>
+    <div class="home-actions">
+      <button class="btn xl" data-nav="create">단어장 생성</button>
+      <button class="btn xl" data-nav="study">단어장 외우기</button>
+    </div>
+  </main>
+
+  <!-- 생성 화면 -->
+  <section class="wrap section" id="view-create" data-view hidden>
+    <div class="section-head">
+      <h2>단어장 생성</h2>
+      <div class="format">format: <code>영단어; 한국어 뜻</code></div>
+    </div>
+
+    <div class="field">
+      <label for="input-words" class="sr-only">단어 입력</label>
+      <textarea id="input-words" placeholder="예)
+Hello; 안녕하세요
+book; 책
+..." spellcheck="false"></textarea>
+      <div id="helper" class="helper">콜론 <code>:</code> 대신 세미콜론 <code>;</code> 을 사용하세요.</div>
+    </div>
+
+    <div class="bar">
+      <div class="spacer"></div>
+      <button class="btn" id="btn-create-next">다음</button>
+    </div>
+  </section>
+
+  <!-- 처리중 화면 -->
+  <section class="wrap section center" id="view-processing" data-view hidden>
+    <h2>작업중</h2>
+    <div class="progress">
+      <div class="progress__bar" id="progress-bar" style="width:0%"></div>
+    </div>
+    <div id="progress-label" class="muted">0%</div>
+  </section>
+
+  <!-- 생성 완료 화면 -->
+  <section class="wrap section center" id="view-created" data-view hidden>
+    <h2>생성 완료</h2>
+    <p class="muted" id="created-summary"></p>
+    <div class="bar">
+      <div class="spacer"></div>
+      <button class="btn" data-nav="home">다음</button>
+    </div>
+  </section>
+
+  <!-- 외우기: 목록 -->
+  <section class="wrap section" id="view-study-list" data-view hidden>
+    <h2>단어장 외우기</h2>
+    <div id="study-list" class="list"></div>
+    <div id="empty-hint" class="empty muted" hidden>“단어장 생성” 에 들어가셔서 새로운 단어장을 생성하십시오.</div>
+  </section>
+
+  <!-- 외우기: 시작 확인 -->
+  <section class="wrap section center" id="view-start-confirm" data-view hidden>
+    <h2 id="start-title">시작할까요?</h2>
+    <div class="row gap">
+      <button class="btn" id="btn-start-yes">Yes</button>
+      <button class="btn ghost" id="btn-start-no">No</button>
+    </div>
+  </section>
+
+  <!-- 외우기: 학습 화면 -->
+  <section class="wrap section" id="view-study" data-view hidden>
+    <div class="study-head bar">
+      <div class="muted" id="study-meta"></div>
+      <div class="row gap">
+        <button class="btn small" id="btn-prev">이전</button>
+        <button class="btn small" id="btn-next">다음</button>
+        <button class="btn small ghost" data-nav="study">목차</button>
+      </div>
+    </div>
+
+    <div class="card study-card">
+      <div class="word-en" id="word-en">word</div>
+      <button class="tape" id="tape">
+        <span class="word-kr" id="word-kr">뜻</span>
+      </button>
+      <div class="hint muted">아래 ‘테이프’를 클릭하면 한국어 뜻이 보였다 숨겨집니다.</div>
+    </div>
+  </section>
+
+  <footer class="wrap footer">
+    <div class="small muted">© <span id="year"></span> 온라인 단어장 · 로컬에만 저장됩니다.</div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
